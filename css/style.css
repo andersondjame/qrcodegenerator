@@ -1,0 +1,32 @@
+html,body{
+    margin: 0;
+    padding: 0;
+}
+body{
+    font-family: 'Inter', sans-serif;
+    letter-spacing: normal;
+}
+p{
+    font-size: 0.875rem;
+}
+
+.img-generated{
+    height: 200px;
+}
+
+[x-cloak] {
+    display: none!important;
+}
+#hero-mobile-wrapper{
+    display: none;
+}
+
+@media(max-width:768px){
+    #hero-wrapper{
+        width:0;
+        display: none!important;
+    }
+    #hero-mobile-wrapper{
+        display: block;
+    }
+}
