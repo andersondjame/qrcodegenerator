@@ -14,3 +14,6 @@ body {
     grid-template-rows: 1fr auto;
     min-height: 100dvh;
 }
+.hero-col {
+	min-height: 220px; /* hauteur sur mobile */
+}

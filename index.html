@@ -19,7 +19,7 @@
 		<div class="container">
 			<div class="card">
 				<div class="row card-body g-2">
-					<div class="col-md-4 position-relative">
+					<div class="col-md-4 position-relative hero-col">
 							<img src="img/hero.jpg" alt="qrcode hero"
 			class="position-absolute top-0 start-0 w-100 h-100"
 			style="object-fit: cover;">
@@ -68,7 +68,7 @@
 					<div>
 						<img :src="'img/qrcode/'+qrcodeImage" class="mb-1">
 						
-						<div>
+						<div class="d-flex flex-column flex-md-row gap-2">
 							<a :href="'img/qrcode/'+qrccodeUrl" class="btn btn-primary" target="myQrCode">Télécharger le QrCode</a>
 
 							<button class="btn btn-dark" @click="loaded = false">Générer un autre
