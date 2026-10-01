@@ -1,0 +1,16 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+*{
+    font-family: 'Inter', sans-serif;
+    letter-spacing: normal;
+}
+body {
+    font-family: 'Inter', sans-serif;
+    letter-spacing: normal;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 100dvh;
+}

@@ -5,77 +5,87 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>qrcode generator</title>
-
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
 		integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-
 	<link rel="shortcut icon" href="./img/icon.png" type="image/x-icon">
-
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;900&display=swap"
 		rel="stylesheet">
-	<link rel="stylesheet" href="./css/style.css">
+	<link rel="stylesheet" href="./css/design.css">
 </head>
 
-<body class="bg-primary-subtle" x-data="app">
+<body x-data="app">
+	<main class="p-2 p-md-4">
 
-	<main class="container-fluid">
-		<div class="row g-1">
-			
-			<div class="col-12 col-md-4" id="hero-wrapper" style="height:100dvh;">
-				<img src="img/hero.jpg" class="object-fit-cover w-100 h-100">
-			</div>
-
-			<div class="col-12 col-md-6 m-auto text-center" id="bodyApp">
-
-				<div id="hero-mobile-wrapper">
-					<img src="img/hero16x9.jpg" class="img-fluid">
-				</div>
-
-				<h3 class="title">QRCode Generator</h3>
-				<div x-show="!loaded" x-cloak>
-					<p>Renseigner une url et générer un qrcode!</p>
-
-					<div x-text="error" class="alert alert-danger text-center p-2" x-show="error.length>0" role="alert"
-						x-cloak></div>
-
-					<div class="alert alert-primary" x-show="loading" role="alert" x-cloak>
-						<span class="spinner-border spinner-border-sm"></span>
-						<span class="ms-1">Chargement...</span>
+		<div class="container">
+			<div class="card">
+				<div class="row card-body g-2">
+					<div class="col-md-4 position-relative">
+							<img src="img/hero.jpg" alt="qrcode hero"
+			class="position-absolute top-0 start-0 w-100 h-100"
+			style="object-fit: cover;">
 					</div>
+					<div class="col-md-8">
+						<div class="p-2">
+							<h3>Générer votre QR Code en quelques secondes.</h3>
+							<p>Transformez n'importe quelle URL en QR Code personnalisable et téléchargeable.</p>
+							<hr/>
+							<!-- formulation de saisie de l'url	-->
+							<div>
+								<p class="font-monospace text-muted m-0">Renseigner une url et générer un qrcode!</p>
 
-					<form>
-						<div class="form-group">
-							<input type="text" id="url" class="form-control" x-model="form.url"
-								placeholder="Renseigner votre url">
-						</div>
-						<div class="my-2">
-							<button type="button" class="btn btn-primary w-100" id="btnGenerator"
-								@click="generateQrCode">Générer
-								qrcode</button>
-						</div>
-					</form>
-				</div>
+								<div x-text="error" class="alert alert-danger text-center p-2" x-show="error.length>0" role="alert" x-cloak></div>
 
-				<template x-if="loaded">
-					<div id="qrcode-generated-wrapper" class="my-2">
-						<div class="d-flex flex-column align-items-center">
-							<img :src="'img/qrcode/'+qrcodeImage" class="mb-1 img-generated">
+								<div class="alert alert-primary" x-show="loading" role="alert" x-cloak>
+									<span class="spinner-border spinner-border-sm"></span>
+									<span class="ms-1">Chargement...</span>
+								</div>
 
-							<a :href="'img/qrcode/'+qrccodeUrl" class="btn btn-primary" target="myQrCode">Télécharger le
-								QrCode</a>
-						</div>
-						<div class="my-2">
-							<button class="btn btn-warning" @click="loaded = false">Générer un autre
-								qrcode</button>
+								<form>
+									<div class="form-group">
+										<input type="text" id="url" class="form-control" x-model="form.url"
+											placeholder="Renseignez votre url">
+									</div>
+									<div class="my-2">
+										<button type="button" class="btn btn-dark" id="btnGenerator" :disabled="loading || loaded"
+											@click="generateQrCode">Générer
+											qrcode</button>
+									</div>
+								</form>
+
+							</div>
+
+
 						</div>
 					</div>
-				</template>
-				<p class="text-center">Homme2Valeur à la prod.&#128083;</p>
+				</div>
 			</div>
-
 		</div>
+
+
+		<div class="container my-2">
+			<div id="_result" class="text-center">
+				<template x-if="loaded">
+					<div>
+						<img :src="'img/qrcode/'+qrcodeImage" class="mb-1">
+						
+						<div>
+							<a :href="'img/qrcode/'+qrccodeUrl" class="btn btn-primary" target="myQrCode">Télécharger le QrCode</a>
+
+							<button class="btn btn-dark" @click="loaded = false">Générer un autre
+									qrcode</button>
+						</div>
+					</div>
+						
+				</template>
+			</div>
+		</div>
+
 	</main>
+
+	<footer>
+		<p class="text-center text-muted font-monospace">2025 qrcode generator (v1.0) - développé par ddsh</p>
+	</footer>
+
 
 
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
@@ -83,7 +93,6 @@
 		crossorigin="anonymous"></script>
 
 	<script>
-
 		document.addEventListener("alpine:init", () => {
 			Alpine.data("app", () => ({
 				form: {
@@ -130,7 +139,6 @@
 				}
 			}))
 		})
-
 	</script>
 	<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>

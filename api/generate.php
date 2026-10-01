@@ -1,4 +1,5 @@
 <?php
+header("Access-Control-Allow-Origin: *");
 header("Content-Type:application/json; charset:UTF-8");
 
 require_once __DIR__ . "/../lib/phpqrcode/qrlib.php";
@@ -48,4 +49,7 @@ try {
         "status" => false,
         "message" => $e->getMessage()
     ]);
+
+    $message = $ipUser . " -> " . $loginTime . " -->false | Exception \n";
+    writeLog($message);
 }
